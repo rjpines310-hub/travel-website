@@ -1,0 +1,18 @@
+﻿generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserType { ADMIN STAFF CUSTOMER }
+
+enum BookingStatus { PENDING_APPROVAL AWAITING_PAYMENT CONFIRMED REJECTED CANCELLATION_REQUESTED CANCELLED COMPLETED }
+
+enum PaymentStatus { UNPAID PARTIALLY_PAID PAID VERIFICATION_PENDING FAILED REFUNDED PARTIALLY_REFUNDED }
+
+enum TransactionType { DEPOSIT BALANCE FULL REFUND }
+
+enum DepartureStatus { SCHEDULED CONFIRMED DEPARTED COMPLETED CANCELLED }

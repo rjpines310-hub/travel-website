@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Ink — deep night-sea navy, the brand's anchor */
+  --color-ink-950: #06121b;
+  --color-ink-900: #0b1d2a;
+  --color-ink-800: #12293a;
+  --color-ink-700: #1c3a50;
+  --color-ink-600: #2b5069;
+  --color-ink-500: #47697f;
+  --color-ink-400: #6f8a9c;
+  --color-ink-300: #a3b5c1;
+  --color-ink-200: #cfdae1;
+  --color-ink-100: #e7edf1;
+  --color-ink-50: #f3f6f8;
+
+  /* Sand — warm paper backgrounds */
+  --color-sand-50: #fcfaf6;
+  --color-sand-100: #f7f2e9;
+  --color-sand-200: #efe5d3;
+  --color-sand-300: #e3d3b6;
+  --color-sand-400: #cdb48a;
+
+  /* Ember — the accent: sunset copper */
+  --color-ember-300: #f2bf8a;
+  --color-ember-400: #e8a25c;
+  --color-ember-500: #d9823a;
+  --color-ember-600: #b8652a;
+  --color-ember-700: #8f4c20;
+
+  /* Lagoon — secondary accent */
+  --color-lagoon-300: #8fd3c8;
+  --color-lagoon-400: #4fb6a6;
+  --color-lagoon-500: #22917f;
+  --color-lagoon-600: #187264;
+
+  /* Chart categorical slots (validated order) */
+  --color-viz-1: #2a78d6;
+  --color-viz-2: #eb6834;
+  --color-viz-3: #1baf7a;
+  --color-viz-4: #eda100;
+  --color-viz-5: #e87ba4;
+
+  --shadow-soft: 0 1px 2px rgb(11 29 42 / 0.04), 0 8px 24px -8px rgb(11 29 42 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 29 42 / 0.05), 0 24px 48px -16px rgb(11 29 42 / 0.28);
+  --shadow-glow: 0 10px 30px -10px rgb(217 130 58 / 0.6);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drift: drift 60s linear infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-12px) }
+}
+@keyframes drift {
+  from { transform: translateX(-20%) }
+  to { transform: translateX(120%) }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0 }
+  to { background-position: 200% 0 }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-sand-50 text-ink-900 font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, .font-display { font-optical-sizing: auto; letter-spacing: -0.02em; }
+  ::selection { background: var(--color-ember-300); color: var(--color-ink-900); }
+  :focus-visible { outline: 2px solid var(--color-ember-500); outline-offset: 2px; border-radius: 6px; }
+  input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+}
+
+/* Shared button base: an @utility so the variants below can @apply it. */
+@utility btn-base {
+    @apply relative inline-flex select-none items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold
+      transition-all duration-300 ease-out disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.97];
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-ember-600;
+  }
+
+  .btn-primary { @apply btn-base bg-ember-500 text-white shadow-[var(--shadow-glow)] hover:bg-ember-600 hover:-translate-y-0.5; }
+  .btn-dark { @apply btn-base bg-ink-900 text-white hover:bg-ink-700 hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn-base text-ink-700 hover:bg-ink-100; }
+  .btn-outline { @apply btn-base border border-ink-200 bg-white text-ink-800 hover:border-ink-400 hover:bg-sand-50; }
+  .btn-glass { @apply btn-base border border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20; }
+  .btn-danger { @apply btn-base bg-rose-600 text-white hover:bg-rose-700; }
+  .btn-success { @apply btn-base bg-emerald-600 text-white hover:bg-emerald-700; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+  .btn-lg { @apply px-7 py-3.5 text-base; }
+
+  .card { @apply rounded-2xl border border-ink-100 bg-white shadow-[var(--shadow-soft)]; }
+
+  .field-label { @apply mb-1.5 block text-xs font-semibold text-ink-600; }
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-300
+      transition focus:border-ember-400 focus:outline-none focus:ring-4 focus:ring-ember-400/15;
+  }
+  .input-error { @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15; }
+  .field-error { @apply mt-1 flex items-center gap-1 text-xs font-medium text-rose-600; }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-700
+      transition hover:border-ink-400 cursor-pointer select-none;
+  }
+  .chip-active { @apply border-ink-900 bg-ink-900 text-white hover:border-ink-900; }
+
+  .table-x { @apply w-full text-left text-sm; }
+  .table-x th { @apply whitespace-nowrap border-b border-ink-100 bg-sand-50/80 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-ink-500; }
+  .table-x td { @apply border-b border-ink-100/70 px-4 py-3.5 align-middle; }
+  .table-x tbody tr { @apply transition-colors hover:bg-sand-50; }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-ink-100) 25%, var(--color-sand-100) 50%, var(--color-ink-100) 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.08; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-ember-300), var(--color-ember-500) 45%, #f6d7b0);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

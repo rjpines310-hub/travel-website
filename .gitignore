@@ -1,0 +1,11 @@
+
+# Added before publishing: dependencies, build output, secrets, logs
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.venv/
+venv/
+__pycache__/
